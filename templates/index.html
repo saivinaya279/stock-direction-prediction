@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Direction Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>📊 Stock Direction Prediction</h1>
+
+        <form method="POST">
+            <input type="number" step="any" name="open" placeholder="Open Price" required>
+            <input type="number" step="any" name="high" placeholder="High Price" required>
+            <input type="number" step="any" name="low" placeholder="Low Price" required>
+            <input type="number" step="any" name="close" placeholder="Close Price" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+       {% if result %}
+    <h2>{{ result }}</h2>
+    <p>Model Accuracy: {{ accuracy }}%</p>
+
+    <img src="/static/strategy_vs_stock.png" 
+         alt="Strategy vs Stock Graph"
+         style="width:100%; margin-top:15px; border-radius:10px;">
+{% endif %}
+
+    </div>
+</body>
+</html>
